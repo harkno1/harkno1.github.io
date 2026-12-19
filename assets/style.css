@@ -205,3 +205,5 @@ article.post h1{font-size:clamp(1.8rem,4.5vw,2.5rem);line-height:1.4;margin:.5re
 .yt-title{display:block;padding:.7rem .85rem;font-weight:800;font-size:.92rem;line-height:1.45;color:var(--text)}
 .yt-subscribe{display:inline-block;margin-top:1.2rem;background:#ff0033;color:#fff;font-weight:900;border-radius:999px;padding:.65rem 1.4rem;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .yt-subscribe:hover{transform:translateY(-2px) rotate(-1deg);text-decoration:none}
+.top nav a.yt-btn{background:#ff0033;border-color:#ff0033;color:#fff}
+.top nav a.yt-btn:hover{background:#d9002b;color:#fff}
