@@ -188,3 +188,20 @@ article.post h1{font-size:clamp(1.8rem,4.5vw,2.5rem);line-height:1.4;margin:.5re
   *{transition:none!important}
   .card,.chip,.tag,.stats>div,.pager a{transform:none!important}
 }
+
+/* YouTube 頻道 */
+.yt-btn{background:#ff0033;color:#fff!important;font-weight:900;border-radius:999px;padding:.38rem .85rem;box-shadow:0 3px 0 rgba(0,0,0,.18);white-space:nowrap}
+.yt-btn:hover{transform:translateY(-1px) rotate(-1deg);text-decoration:none}
+.yt-section{margin:1.6rem 0 0;background:var(--surface);border:2.5px dashed var(--pink);border-radius:28px;padding:1.4rem 1.5rem 1.5rem;box-shadow:var(--shadow-s);text-align:center}
+.yt-section h2{margin:0;font-weight:900;font-size:1.4rem}
+.yt-sub{color:var(--muted);font-weight:700;margin:.35rem 0 1.1rem}
+.yt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;text-align:left}
+.yt-card{background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-s);transition:transform .15s;display:block}
+.yt-card:nth-child(odd){transform:rotate(-.6deg)}.yt-card:nth-child(even){transform:rotate(.6deg)}
+.yt-card:hover{transform:translateY(-3px) rotate(0);text-decoration:none}
+.yt-thumb{position:relative;display:block}
+.yt-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.yt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.yt-title{display:block;padding:.7rem .85rem;font-weight:800;font-size:.92rem;line-height:1.45;color:var(--text)}
+.yt-subscribe{display:inline-block;margin-top:1.2rem;background:#ff0033;color:#fff;font-weight:900;border-radius:999px;padding:.65rem 1.4rem;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.yt-subscribe:hover{transform:translateY(-2px) rotate(-1deg);text-decoration:none}
