@@ -154,7 +154,10 @@ article.post h1{font-size:clamp(1.8rem,4.5vw,2.5rem);line-height:1.4;margin:.5re
   border-radius:28px;padding:1.5rem 1.6rem 1.2rem;box-shadow:var(--shadow-s)}
 .comments h2{margin:0;font-weight:900;font-size:1.45rem}
 .comments-note{color:var(--muted);font-size:.92rem;font-weight:700;margin:.35rem 0 1.1rem}
-.giscus,.giscus-frame{width:100%}
+#waline{--waline-theme-color:#f08a3c;--waline-active-color:#e56b9f;--waline-bg-color:transparent;--waline-bg-color-light:var(--surface);--waline-border-color:var(--pink);--waline-border:2px dashed var(--pink);--waline-color:var(--text);--waline-info-color:var(--muted);--waline-info-bg-color:var(--surface)}
+#waline .wl-panel{border-radius:20px}
+#waline .wl-btn{border-radius:999px;font-weight:800}
+#waline .wl-btn.primary{background:linear-gradient(135deg,#f6a04d,#ef7fae);border:none}
 
 /* Lightbox */
 #lightbox{position:fixed;inset:0;background:rgba(59,36,20,.9);z-index:100;display:none;align-items:center;justify-content:center;cursor:zoom-out}

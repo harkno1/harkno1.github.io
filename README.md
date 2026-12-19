@@ -15,7 +15,7 @@
 - 有地址的文章（256 篇）附 Google 地圖連結；有電話的（39 篇）附一鍵撥號
 - 深色模式切換（會記住偏好）、回到頂部、手機響應式版面
 - 俏皮溫馨手帳風版面（2026-12-19 改版）：奶油底色＋圓點背景、橘/粉/焦糖配色、圓角貼紙卡片、虛線邊框、微傾斜標籤、圓潤字體；深色模式為暖棕底
-- 每篇文章底部有 giscus 留言區（見下方「留言功能」）
+- 每篇文章底部有 Waline 訪客留言區，填暱稱即可留言（見下方「留言功能」）
 - `redirects.json`：332 篇舊 Blogger 網址 → 新站路徑對照表
 
 ## 檔案結構
@@ -64,22 +64,19 @@ posts/*.html        每篇文章的完整頁面（332 個）
 
 或者直接把新文章內容交給麻糬（Muse）代為產生並更新。
 
-## 留言功能（giscus）
+## 留言功能（Waline）
 
-每篇文章底部嵌入 [giscus](https://giscus.app/) 留言區，留言存在本 repo 的 GitHub Discussions（分類 General，以文章路徑 pathname 對應），主題會跟隨站上深/淺色模式切換，介面語言 zh-TW。訪客需用 GitHub 帳號登入才能留言。
+每篇文章底部嵌入 [Waline](https://waline.js.org/) 留言區，訪客填暱稱即可留言（不需註冊），介面 zh-TW，主題跟隨站上深/淺色模式，每篇文章以 pathname 獨立留言串。
 
-**啟用前需 repo 擁有者本人完成一次安裝**（無法代裝）：
-
-1. 打開 <https://github.com/apps/giscus>，按 **Install**。
-2. 選擇帳號 `harkno1`，Repository access 選 **Only select repositories** → 勾選 `harkno1/harkno1.github.io`（或 All repositories）。
-3. 按 **Install** 完成授權。之後文章頁留言區即可正常讀取與留言（第一次有人留言時會自動在 Discussions 建立對應討論串）。
-
-設定值（寫在每篇 `posts/*.html` 的 giscus script 標籤）：`data-repo="harkno1/harkno1.github.io"`、`data-category="General"`、`data-mapping="pathname"`。
+- 後端：Vercel 專案 `harkno1-comments-ewdp`，serverURL `https://harkno1-comments-ewdp.vercel.app`
+- 資料庫：Neon（Vercel Storage 整合，資源名 `neon-canary-book`，Singapore 區，免費方案），建表 SQL 為 Waline 官方 `waline.pgsql`
+- 管理後台：<https://harkno1-comments-ewdp.vercel.app/ui/>（第一個註冊者為管理員，可審核/刪除留言）
+- 前端設定寫在每篇 `posts/*.html` 底部的 Waline init script（`requiredMeta: ['nick']`）
 
 ## 已知限制
 
 - **照片仍託管在 Google**（blogger.googleusercontent.com 等）：這樣 repo 只有約 5 MB、部署快；但若日後 Google 刪除舊 Blogger 相簿，照片會失效。要完全自有化需把 4,520 張圖下載進 repo（體積會大很多）。
-- **舊留言未搬移**：舊站共 24 則留言不在文章 feed 內，未一併搬移；每篇文章頁有「原文（Blogger）」連結可回舊站看。新站留言改用 giscus（見上方），與舊留言是兩套系統。
+- **舊留言未搬移**：舊站共 24 則留言不在文章 feed 內，未一併搬移；每篇文章頁有「原文（Blogger）」連結可回舊站看。新站留言改用 Waline（見上方），與舊留言是兩套系統。
 - **舊網址轉址**：GitHub Pages 不支援伺服器端 301 轉址，`redirects.json` 是對照表；舊連結仍指向 Blogger。若日後綁自訂網域並改用 Cloudflare Pages，可用這份對照表做真正的轉址。
 - 少數早期文章的地址/電話格式不一，自動擷取可能漏掉或不完整（地址 256 篇、電話 39 篇有擷取到）。
 - 2 篇文章本身沒有照片，卡片會顯示 🍜 佔位圖。
